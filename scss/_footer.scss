@@ -1,0 +1,37 @@
+@import 'variables';
+@import 'mixins';
+
+// Footer styling
+.footer {
+    background-color: $text-dark;
+    color: $primary-white;
+    padding: $spacing-medium;
+    text-align: center;
+    
+    p {
+        margin: 0;
+        color: $primary-white;
+    }
+    
+    a {
+        color: $primary-pink;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        &:hover {
+            color: $primary-white;
+            @include transition(color);
+        }
+        
+        i {
+            font-size: 0.9rem;
+        }
+    }
+    
+    @include mobile {
+        padding: $spacing-small;
+    }
+}
+

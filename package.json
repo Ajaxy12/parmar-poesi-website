@@ -1,0 +1,22 @@
+{
+  "name": "parmar-poesi-website",
+  "version": "1.0.0",
+  "description": "Webbplats för Pärmar & Poesi - lokal bokhandel",
+  "scripts": {
+    "sass": "sass scss/main.scss css/main.css",
+    "sass:watch": "sass --watch scss/main.scss:css/main.css"
+  },
+  "keywords": [
+    "bokhandel",
+    "html",
+    "css",
+    "sass",
+    "tailwind"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.69.0"
+  }
+}
+

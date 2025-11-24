@@ -1,0 +1,627 @@
+// Main SASS file - imports all partials
+@import 'variables';
+@import 'mixins';
+@import 'header';
+@import 'nav';
+@import 'footer';
+
+// Base styles
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+    color: $text-dark;
+    background-color: $primary-white;
+}
+
+// Main content styling
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: $spacing-large;
+    
+    section {
+        margin-bottom: $spacing-large;
+        
+        h2 {
+            color: $primary-red;
+            font-size: 2.75rem;
+            margin-bottom: $spacing-small;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            
+            i {
+                font-size: 2rem;
+                color: $primary-pink;
+            }
+        }
+        
+        h3 {
+            color: $text-dark;
+            font-size: $font-size-h3;
+            margin-bottom: $spacing-small;
+        }
+        
+        p {
+            color: $text-dark;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .section-intro {
+            font-size: 1.1rem;
+            color: $text-dark;
+            margin-bottom: $spacing-medium;
+        }
+        
+        .section-outro {
+            margin-top: $spacing-medium;
+            font-style: italic;
+            color: $text-light;
+        }
+    }
+    
+    // Responsiv design
+    @include tablet {
+        section h2 {
+            font-size: 2.25rem;
+        }
+    }
+    
+    @include mobile {
+        padding: $spacing-small;
+        
+        section {
+            margin-bottom: $spacing-medium;
+            
+            h2 {
+                font-size: 2rem;
+                
+                i {
+                    font-size: 1.5rem;
+                }
+            }
+        }
+    }
+}
+
+// Events section styling
+.section-events {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(249, 168, 212, 0.05) 100%);
+    padding: $spacing-large;
+    border-radius: 12px;
+    border-left: 5px solid $primary-red;
+    margin-top: $spacing-large;
+    margin-bottom: $spacing-large;
+    
+    .events-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: $spacing-medium;
+        margin: $spacing-medium 0;
+        
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-small;
+            padding: $spacing-medium;
+            background-color: $primary-white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            @include transition(all);
+            
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+            
+            i {
+                font-size: 2rem;
+                color: $primary-red;
+                margin-top: 0.25rem;
+                flex-shrink: 0;
+            }
+            
+            div {
+                flex: 1;
+                
+                strong {
+                    display: block;
+                    color: $primary-red;
+                    font-size: 1.15rem;
+                    margin-bottom: 0.5rem;
+                    font-weight: 600;
+                }
+                
+                p {
+                    color: $text-dark;
+                    font-size: 0.95rem;
+                    margin: 0;
+                    line-height: 1.5;
+                }
+            }
+        }
+        
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-small;
+            
+            li {
+                padding: $spacing-small;
+            }
+        }
+    }
+    
+    @include mobile {
+        padding: $spacing-medium;
+    }
+}
+
+// About section styling
+.section-about {
+    background: linear-gradient(135deg, rgba(249, 168, 212, 0.08) 0%, rgba(220, 38, 38, 0.08) 100%);
+    padding: $spacing-large;
+    border-radius: 12px;
+    border-left: 5px solid $primary-pink;
+    margin-top: $spacing-large;
+    margin-bottom: $spacing-large;
+    
+    .about-content {
+        .lead {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: $text-dark;
+            font-weight: 400;
+            margin-bottom: $spacing-medium;
+        }
+        
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: $text-dark;
+        }
+    }
+    
+    @include mobile {
+        padding: $spacing-medium;
+        
+        .about-content .lead {
+            font-size: 1.1rem;
+        }
+    }
+}
+
+// Contact section styling
+.section-contact {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.03) 0%, rgba(249, 168, 212, 0.03) 100%);
+    padding: $spacing-large;
+    border-radius: 12px;
+    margin-top: $spacing-large;
+    margin-bottom: $spacing-large;
+    
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: $spacing-large;
+        margin-top: $spacing-large;
+        align-items: start;
+        
+        @include tablet {
+            grid-template-columns: 1fr;
+            gap: $spacing-large;
+        }
+        
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-medium;
+        }
+    }
+    
+    .contact-info {
+        background-color: $primary-white;
+        padding: $spacing-large;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-top: 5px solid $primary-red;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        
+        h3 {
+            color: $primary-red;
+            font-size: 1.4rem;
+            margin-bottom: $spacing-medium;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            
+            i {
+                color: $primary-pink;
+                font-size: 1.3rem;
+            }
+        }
+        
+        p {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            color: $text-dark;
+            line-height: 1.6;
+            
+            &:last-child {
+                margin-bottom: 0;
+            }
+            
+            i {
+                color: $primary-red;
+                width: 24px;
+                text-align: center;
+                flex-shrink: 0;
+                margin-top: 0.2rem;
+                font-size: 1.1rem;
+            }
+            
+            strong {
+                color: $text-dark;
+                font-size: 1.15rem;
+                font-weight: 600;
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+            
+            a {
+                color: $primary-red;
+                text-decoration: none;
+                @include transition(color);
+                word-break: break-word;
+                
+                &:hover {
+                    color: $primary-pink;
+                    text-decoration: underline;
+                }
+            }
+        }
+        
+        @include mobile {
+            padding: $spacing-medium;
+        }
+    }
+    
+    .contact-form {
+        background-color: $primary-white;
+        padding: $spacing-large;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-top: 5px solid $primary-pink;
+        
+        .form-group {
+            margin-bottom: $spacing-medium;
+            
+            label {
+                display: block;
+                margin-bottom: 0.75rem;
+                color: $text-dark;
+                font-weight: 600;
+                font-size: 1rem;
+            }
+            
+            input,
+            textarea,
+            select {
+                width: 100%;
+                padding: 1rem;
+                border: 2px solid #e5e7eb;
+                border-radius: 6px;
+                font-size: 1rem;
+                font-family: inherit;
+                @include transition(all);
+                background-color: #fafafa;
+                
+                &:focus {
+                    outline: none;
+                    border-color: $primary-red;
+                    background-color: $primary-white;
+                    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+                }
+            }
+            
+            textarea {
+                resize: vertical;
+                min-height: 140px;
+            }
+        }
+        
+        button {
+            width: 100%;
+            padding: 1rem $spacing-medium;
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+        }
+        
+        @include mobile {
+            padding: $spacing-medium;
+        }
+    }
+    
+    @include mobile {
+        padding: $spacing-medium;
+    }
+}
+
+// Responsiv layout med flexbox och media queries
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-medium;
+    padding: $spacing-large;
+    
+    // Desktop: 3 kolumner
+    @include desktop {
+        .card {
+            flex: 1 1 calc(33.333% - 2rem);
+            min-width: 300px;
+        }
+    }
+    
+    // Tablet: 2 kolumner
+    @include tablet {
+        .card {
+            flex: 1 1 calc(50% - 2rem);
+            min-width: 250px;
+        }
+    }
+    
+    // Mobil: 1 kolumn (full bredd)
+    @include mobile {
+        flex-direction: column;
+        padding: $spacing-small;
+        
+        .card {
+            flex: 1 1 100%;
+            width: 100%;
+        }
+    }
+}
+
+// Card styling
+.card {
+    background-color: $primary-white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: $spacing-medium;
+    @include transition(box-shadow);
+    
+    &:hover {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    h3 {
+        color: $primary-red;
+        margin-bottom: $spacing-small;
+    }
+}
+
+// Responsiv typografi
+h1 {
+    font-size: $font-size-h1;
+    
+    @include tablet {
+        font-size: 2rem;
+    }
+    
+    @include mobile {
+        font-size: 1.75rem;
+    }
+}
+
+// Global h2 styling - but section h2s override this
+h2:not(.main-content section h2) {
+    font-size: 2.75rem;
+    font-weight: 700;
+    
+    @include tablet {
+        font-size: 2.25rem;
+    }
+    
+    @include mobile {
+        font-size: 2rem;
+    }
+}
+
+// Ensure section h2s have priority
+.main-content section h2 {
+    font-size: 2.75rem !important;
+    font-weight: 700 !important;
+    
+    @include tablet {
+        font-size: 2.25rem !important;
+    }
+    
+    @include mobile {
+        font-size: 2rem !important;
+    }
+}
+
+// Form styling (general forms outside contact section)
+form:not(.contact-form) {
+    max-width: 600px;
+    margin: 0 auto;
+    
+    .form-group {
+        margin-bottom: $spacing-medium;
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: $text-dark;
+            font-weight: 500;
+        }
+        
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: $font-size-base;
+            @include transition(border-color);
+            
+            &:focus {
+                outline: none;
+                border-color: $primary-red;
+                box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+            }
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+    }
+    
+    button {
+        background-color: $primary-red;
+        color: $primary-white;
+        padding: 0.75rem $spacing-medium;
+        border: none;
+        border-radius: 4px;
+        font-size: $font-size-base;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        @include transition(background-color);
+        
+        &:hover {
+            background-color: darken($primary-red, 10%);
+        }
+        
+        &:focus {
+            outline: 2px solid $primary-pink;
+            outline-offset: 2px;
+        }
+        
+        i {
+            font-size: 0.9rem;
+        }
+    }
+}
+
+// Image styling
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// Card images - same height and cover
+.card img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    margin-top: $spacing-small;
+}
+
+// Books list styling
+.books-list {
+    margin-top: $spacing-large;
+    
+    h3 {
+        color: $primary-red;
+        margin-bottom: $spacing-medium;
+        font-size: $font-size-h3;
+    }
+    
+    .book-items {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: $spacing-medium;
+        
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-small;
+            padding: $spacing-medium;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            border-left: 4px solid $primary-red;
+            @include transition(all);
+            
+            &:hover {
+                background-color: #f3f4f6;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            
+            i {
+                font-size: 2rem;
+                color: $primary-red;
+                margin-top: 0.25rem;
+                flex-shrink: 0;
+            }
+            
+            div {
+                flex: 1;
+                
+                strong {
+                    display: block;
+                    color: $text-dark;
+                    font-size: 1.1rem;
+                    margin-bottom: 0.5rem;
+                }
+                
+                p {
+                    color: $text-light;
+                    font-size: 0.95rem;
+                    margin: 0;
+                }
+            }
+        }
+        
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-small;
+            
+            li {
+                padding: $spacing-small;
+            }
+        }
+    }
+}
+
+// Accessibility: Skip to main content link
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: $primary-red;
+    color: $primary-white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+    
+    &:focus {
+        top: 0;
+    }
+}
+
